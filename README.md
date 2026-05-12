@@ -1,6 +1,6 @@
-# yaml-2-pdf-resume-builder
+# yaml-resume-builder
 
-A TypeScript CLI that converts a YAML-formatted CV into a styled PDF using pdfkit.
+A TypeScript CLI that converts a YAML-formatted CV into a styled PDF.
 
 ## Requirements
 
@@ -48,7 +48,7 @@ cv:
   email: "you@example.com"
   phone: "+1 234 567 8900"
   social_networks:
-    - network: LinkedIn   # LinkedIn | GitHub | Telegram
+    - network: LinkedIn # LinkedIn | GitHub | Telegram
       username: "jane-doe"
 
   sections:
@@ -58,8 +58,8 @@ cv:
     experience:
       - company: "Acme Corp"
         position: "Software Engineer"
-        start_date: "2024-01"   # YYYY-MM
-        end_date: "present"     # YYYY-MM or "present"
+        start_date: "2024-01" # YYYY-MM
+        end_date: "present" # YYYY-MM or "present"
         location: "City (Remote)"
         highlights:
           - "Accomplishment or responsibility."
@@ -78,9 +78,9 @@ cv:
 
 ## Tech stack
 
-| Package | Purpose |
-|---------|---------|
-| `pdfkit` | PDF generation (A4, Helvetica, manual layout) |
-| `js-yaml` | YAML parsing |
-| `ts-node` | Run TypeScript without a build step |
-| `typescript` | Type checking |
+| Package      | Purpose                                       |
+| ------------ | --------------------------------------------- |
+| `pdfkit`     | PDF generation (A4, Helvetica, manual layout) |
+| `js-yaml`    | YAML parsing                                  |
+| `ts-node`    | Run TypeScript without a build step           |
+| `typescript` | Type checking                                 |

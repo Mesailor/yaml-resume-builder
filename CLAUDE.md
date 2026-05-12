@@ -1,4 +1,4 @@
-# yaml-2-pdf-resume-builder
+# yaml-resume-builder
 
 TypeScript CLI that converts a YAML-formatted CV into a styled PDF using pdfkit.
 
