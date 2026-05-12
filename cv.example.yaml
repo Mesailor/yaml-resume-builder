@@ -1,0 +1,133 @@
+cv:
+  name: "Jane Doe"
+  headline: "Full Stack Engineer | TypeScript, React, Node.js | Real-Time & Production Systems"
+  location: "City, Country"
+  email: "jane.doe@example.com"
+  phone: "+1 234 567 8900"
+  social_networks:
+    - network: LinkedIn
+      username: "jane-doe"
+    - network: GitHub
+      username: "janedoe"
+    - network: Telegram
+      username: "jane_doe"
+
+  sections:
+    summary:
+      - "Full Stack TypeScript engineer with 2+ years of production experience
+        building and maintaining real-time, data-driven platforms. Proven track
+        record of full-cycle feature delivery — from UI through API and
+        microservice layers — with a strong focus on performance, reliability,
+        and maintainability. Experienced in CI/CD workflows, Docker-based
+        deployments, and Agile/Scrum delivery. Comfortable owning features
+        end-to-end and contributing to engineering standards through code
+        reviews and documentation."
+
+    experience:
+      - company: "Acme Corp - www.acme.example"
+        position: "Full-stack Developer"
+        start_date: "2025-01"
+        end_date: "present"
+        location: "City, Country (Remote)"
+        highlights:
+          - "Full-cycle feature development across the entire stack — React/Next.js
+            frontend and Go microservices backend — for a production platform
+            deployed at scale."
+          - "Maintained a WebSocket connection between the main web client and a
+            Go WebSocket microservice, enabling real-time data updates across
+            the dashboard."
+          - "Designed and maintained scalable microservices with a focus on
+            stability, performance, and long-term maintainability in a
+            continuously evolving production environment."
+          - "Authored technical documentation for APIs, architecture schemas,
+            and workflows, improving team knowledge-sharing across the codebase."
+          - "Led code quality initiatives: conducting code reviews, delegating
+            tasks to junior developers, and enforcing engineering best practices."
+          - "Executed roadmap tasks and strategic engineering objectives under
+            direct supervision of the CTO within an Agile/Scrum workflow."
+
+      - company: "Acme Corp - www.acme.example"
+        position: "Middle Frontend Developer"
+        start_date: "2024-07"
+        end_date: "2024-12"
+        location: "City, Country (Remote)"
+        highlights:
+          - "Developed and maintained TypeScript/React components and UI flows
+            for the production dashboard."
+          - "Wrote methodological documentation for the React codebase, improving
+            onboarding and maintainability."
+          - "Mentored junior developers and conducted code reviews to uphold
+            engineering standards."
+          - "Delivered features predictably within Agile sprint cycles,
+            participating in stand-ups and sprint reviews."
+
+      - company: "Acme Corp - www.acme.example"
+        position: "Junior Frontend Developer"
+        start_date: "2024-01"
+        end_date: "2024-06"
+        location: "City, Country (Remote)"
+        highlights:
+          - "Implemented React/TypeScript frontend features for the production
+            platform, following accessibility guidelines and DoD criteria."
+          - "Contributed to iterative delivery within Agile/Scrum sprint cycles."
+
+      - company: "Startup Inc."
+        position: "Full Stack Developer"
+        start_date: "2023-12"
+        end_date: "2024-01"
+        location: "City, Country (Remote)"
+        highlights:
+          - "Integrated a GraphQL API into a real-time analytics dashboard,
+            enabling live data streams for end users."
+          - "Optimized rendering performance of data-heavy chart visualizations,
+            improving responsiveness under high-frequency data updates."
+          - "Developed a Telegram bot for infrastructure failure alerts, adding
+            operational visibility into system health."
+          - "Maintained and extended a legacy Next.js/React codebase with new
+            user-facing features."
+
+      - company: "Freelance / Personal Project"
+        position: "Full Stack Developer"
+        start_date: "2023-04"
+        end_date: "2023-12"
+        location: "City, Country (Remote)"
+        summary: "Digital Menu Designer Application"
+        highlights:
+          - "Implemented full-stack REST API for core business entities (CRUD)
+            using Node.js (Next.js API routes) and MongoDB, including secure
+            auth endpoints with email verification."
+          - "Rewrote a legacy storefront as a performant Next.js application,
+            modernizing the UI end-to-end using Figma designs and shadcn/ui."
+          - "Containerized frontend microservices with Docker (Dockerfiles +
+            compose.yaml), enabling reliable CI/CD deployment pipelines."
+          - "Integrated a third-party POS service, enabling seamless order flow
+            from the digital menu to the establishment's terminal."
+          - "Managed application state with Redux and handled async API data
+            flows via Axios."
+
+    education:
+      - institution: "State University of Technology"
+        area: "Computer Science"
+        degree: "Bachelor of Science"
+        start_date: "2018-09"
+        end_date: "2022-07"
+
+      - institution: "Online Bootcamp"
+        area: "Frontend Development"
+        degree: "Developer Certificate"
+        start_date: "2023-02"
+        end_date: "2023-04"
+
+    skills:
+      - label: "Frontend"
+        details: "React (Hooks, Component Composition), TypeScript, JavaScript, Next.js, Tailwind CSS, shadcn/ui, Redux, Axios"
+      - label: "Backend & Node.js"
+        details: "Node.js, REST API Design, Next.js API Routes, MongoDB, Go (microservices)"
+      - label: "API & Data"
+        details: "GraphQL, RESTful APIs, WebSockets, Real-Time Data Streams, JSON Contracts"
+      - label: "DevOps & CI"
+        details: "Docker, CI/CD Workflows, Git, GitHub, Vercel, NPM, Yarn"
+      - label: "Tooling"
+        details: "Figma, Webpack, Semantic HTML, CSS/SCSS, Responsive Design, WCAG Accessibility"
+      - label: "Languages"
+        details: "English (Native), Spanish (Professional Working)"

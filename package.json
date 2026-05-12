@@ -1,0 +1,25 @@
+{
+  "name": "yaml-resume-builder",
+  "version": "1.0.0",
+  "description": "A TypeScript CLI that converts a YAML-formatted CV into a styled PDF.",
+  "main": "index.js",
+  "scripts": {
+    "start": "ts-node src/index.ts",
+    "build": "tsc"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "js-yaml": "^4.1.1",
+    "pdfkit": "^0.18.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^25.7.0",
+    "@types/pdfkit": "^0.17.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
