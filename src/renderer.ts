@@ -17,24 +17,44 @@ const COLOR_LIGHT_GRAY = "#888888";
 const COLOR_RULE = "#cccccc";
 const COLOR_LINK = "#1a56db";
 
-function formatDate(dateStr: string): string {
+export function formatDate(dateStr: string): string {
   if (!dateStr || dateStr.toLowerCase() === "present") return "Present";
   const [year, month] = dateStr.split("-");
   if (!month) return year;
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
   return `${months[parseInt(month, 10) - 1]} ${year}`;
 }
 
-function socialUrl(network: string, username: string): string {
+export function socialUrl(network: string, username: string): string {
   switch (network.toLowerCase()) {
-    case "linkedin": return `https://linkedin.com/in/${username}`;
-    case "github": return `https://github.com/${username}`;
-    case "telegram": return `https://t.me/${username}`;
-    default: return username;
+    case "linkedin":
+      return `https://linkedin.com/in/${username}`;
+    case "github":
+      return `https://github.com/${username}`;
+    case "telegram":
+      return `https://t.me/${username}`;
+    default:
+      return username;
   }
 }
 
-function needsNewPage(doc: PDFKit.PDFDocument, requiredHeight: number): boolean {
+function needsNewPage(
+  doc: PDFKit.PDFDocument,
+  requiredHeight: number,
+): boolean {
   return doc.y + requiredHeight > PAGE_HEIGHT - MARGIN_BOTTOM;
 }
 
@@ -54,14 +74,20 @@ function drawHeader(doc: PDFKit.PDFDocument, cv: CV): void {
     .font("Helvetica-Bold")
     .fontSize(24)
     .fillColor(COLOR_BLACK)
-    .text(cv.name, MARGIN_LEFT, MARGIN_TOP, { align: "center", width: CONTENT_WIDTH });
+    .text(cv.name, MARGIN_LEFT, MARGIN_TOP, {
+      align: "center",
+      width: CONTENT_WIDTH,
+    });
 
   // Headline
   doc
     .font("Helvetica")
     .fontSize(10)
     .fillColor(COLOR_GRAY)
-    .text(cv.headline, MARGIN_LEFT, doc.y + 4, { align: "center", width: CONTENT_WIDTH });
+    .text(cv.headline, MARGIN_LEFT, doc.y + 4, {
+      align: "center",
+      width: CONTENT_WIDTH,
+    });
 
   // Contact row
   const contact = [cv.location, cv.email, cv.phone].join("  ·  ");
@@ -69,7 +95,10 @@ function drawHeader(doc: PDFKit.PDFDocument, cv: CV): void {
     .font("Helvetica")
     .fontSize(9)
     .fillColor(COLOR_LIGHT_GRAY)
-    .text(contact, MARGIN_LEFT, doc.y + 6, { align: "center", width: CONTENT_WIDTH });
+    .text(contact, MARGIN_LEFT, doc.y + 6, {
+      align: "center",
+      width: CONTENT_WIDTH,
+    });
 
   // Social row — manually center, then add link annotations separately
   doc.font("Helvetica").fontSize(9);
@@ -95,7 +124,9 @@ function drawHeader(doc: PDFKit.PDFDocument, cv: CV): void {
     x += w;
 
     if (i < parts.length - 1) {
-      doc.fillColor(COLOR_LIGHT_GRAY).text(separator, x, socialY, { lineBreak: false });
+      doc
+        .fillColor(COLOR_LIGHT_GRAY)
+        .text(separator, x, socialY, { lineBreak: false });
       x += sepWidth;
     }
   });
@@ -123,11 +154,17 @@ function drawSummary(doc: PDFKit.PDFDocument, items: string[]): void {
     .font("Helvetica")
     .fontSize(9.5)
     .fillColor(COLOR_BLACK)
-    .text(items.join(" "), MARGIN_LEFT, doc.y, { width: CONTENT_WIDTH, align: "justify" });
+    .text(items.join(" "), MARGIN_LEFT, doc.y, {
+      width: CONTENT_WIDTH,
+      align: "justify",
+    });
   doc.y += 12;
 }
 
-function drawExperience(doc: PDFKit.PDFDocument, entries: ExperienceEntry[]): void {
+function drawExperience(
+  doc: PDFKit.PDFDocument,
+  entries: ExperienceEntry[],
+): void {
   drawSectionTitle(doc, "Experience");
 
   entries.forEach((entry, idx) => {
@@ -145,12 +182,17 @@ function drawExperience(doc: PDFKit.PDFDocument, entries: ExperienceEntry[]): vo
       .font("Helvetica-Bold")
       .fontSize(9.5)
       .fillColor(COLOR_BLACK)
-      .text(entry.company, MARGIN_LEFT, row1Y, { width: CONTENT_WIDTH - dateWidth - 4, lineBreak: false });
+      .text(entry.company, MARGIN_LEFT, row1Y, {
+        width: CONTENT_WIDTH - dateWidth - 4,
+        lineBreak: false,
+      });
     doc
       .font("Helvetica")
       .fontSize(9)
       .fillColor(COLOR_LIGHT_GRAY)
-      .text(dateRange, PAGE_WIDTH - MARGIN_RIGHT - dateWidth, row1Y, { lineBreak: false });
+      .text(dateRange, PAGE_WIDTH - MARGIN_RIGHT - dateWidth, row1Y, {
+        lineBreak: false,
+      });
 
     // Row 2: Position (left) + Location (right)
     const row2Y = row1Y + lineH + 2;
@@ -158,12 +200,17 @@ function drawExperience(doc: PDFKit.PDFDocument, entries: ExperienceEntry[]): vo
       .font("Helvetica-Oblique")
       .fontSize(9)
       .fillColor(COLOR_GRAY)
-      .text(entry.position, MARGIN_LEFT, row2Y, { width: CONTENT_WIDTH - locWidth - 4, lineBreak: false });
+      .text(entry.position, MARGIN_LEFT, row2Y, {
+        width: CONTENT_WIDTH - locWidth - 4,
+        lineBreak: false,
+      });
     doc
       .font("Helvetica")
       .fontSize(9)
       .fillColor(COLOR_LIGHT_GRAY)
-      .text(entry.location, PAGE_WIDTH - MARGIN_RIGHT - locWidth, row2Y, { lineBreak: false });
+      .text(entry.location, PAGE_WIDTH - MARGIN_RIGHT - locWidth, row2Y, {
+        lineBreak: false,
+      });
 
     doc.y = row2Y + lineH + 4;
 
@@ -184,7 +231,10 @@ function drawExperience(doc: PDFKit.PDFDocument, entries: ExperienceEntry[]): vo
         .font("Helvetica")
         .fontSize(9)
         .fillColor(COLOR_BLACK)
-        .text(h, textX, bulletY, { width: CONTENT_WIDTH - (textX - MARGIN_LEFT), align: "justify" });
+        .text(h, textX, bulletY, {
+          width: CONTENT_WIDTH - (textX - MARGIN_LEFT),
+          align: "justify",
+        });
     });
 
     if (idx < entries.length - 1) doc.y += 7;
@@ -193,7 +243,10 @@ function drawExperience(doc: PDFKit.PDFDocument, entries: ExperienceEntry[]): vo
   doc.y += 10;
 }
 
-function drawEducation(doc: PDFKit.PDFDocument, entries: EducationEntry[]): void {
+function drawEducation(
+  doc: PDFKit.PDFDocument,
+  entries: EducationEntry[],
+): void {
   drawSectionTitle(doc, "Education");
 
   entries.forEach((entry, idx) => {
@@ -209,19 +262,26 @@ function drawEducation(doc: PDFKit.PDFDocument, entries: EducationEntry[]): void
       .font("Helvetica-Bold")
       .fontSize(9.5)
       .fillColor(COLOR_BLACK)
-      .text(entry.institution, MARGIN_LEFT, row1Y, { width: CONTENT_WIDTH - dateWidth - 4, lineBreak: false });
+      .text(entry.institution, MARGIN_LEFT, row1Y, {
+        width: CONTENT_WIDTH - dateWidth - 4,
+        lineBreak: false,
+      });
     doc
       .font("Helvetica")
       .fontSize(9)
       .fillColor(COLOR_LIGHT_GRAY)
-      .text(dateRange, PAGE_WIDTH - MARGIN_RIGHT - dateWidth, row1Y, { lineBreak: false });
+      .text(dateRange, PAGE_WIDTH - MARGIN_RIGHT - dateWidth, row1Y, {
+        lineBreak: false,
+      });
 
     const row2Y = row1Y + lineH + 2;
     doc
       .font("Helvetica")
       .fontSize(9)
       .fillColor(COLOR_GRAY)
-      .text(`${entry.degree} — ${entry.area}`, MARGIN_LEFT, row2Y, { width: CONTENT_WIDTH });
+      .text(`${entry.degree} — ${entry.area}`, MARGIN_LEFT, row2Y, {
+        width: CONTENT_WIDTH,
+      });
 
     if (idx < entries.length - 1) doc.y += 6;
   });
@@ -235,13 +295,19 @@ function drawSkills(doc: PDFKit.PDFDocument, entries: SkillEntry[]): void {
   entries.forEach((entry) => {
     if (needsNewPage(doc, 16)) doc.addPage();
     const labelText = `${entry.label}: `;
-    const labelWidth = doc.font("Helvetica-Bold").fontSize(9.5).widthOfString(labelText);
+    const labelWidth = doc
+      .font("Helvetica-Bold")
+      .fontSize(9.5)
+      .widthOfString(labelText);
 
     doc
       .font("Helvetica-Bold")
       .fontSize(9.5)
       .fillColor(COLOR_BLACK)
-      .text(labelText, MARGIN_LEFT, doc.y, { lineBreak: false, continued: true });
+      .text(labelText, MARGIN_LEFT, doc.y, {
+        lineBreak: false,
+        continued: true,
+      });
     doc
       .font("Helvetica")
       .fontSize(9.5)
@@ -256,7 +322,12 @@ export function renderCV(cv: CV, outputPath: string): void {
 
   const doc = new PDFDocument({
     size: "A4",
-    margins: { top: MARGIN_TOP, left: MARGIN_LEFT, right: MARGIN_RIGHT, bottom: MARGIN_BOTTOM },
+    margins: {
+      top: MARGIN_TOP,
+      left: MARGIN_LEFT,
+      right: MARGIN_RIGHT,
+      bottom: MARGIN_BOTTOM,
+    },
     info: { Title: `${cv.name} — Resume`, Author: cv.name },
   });
 
