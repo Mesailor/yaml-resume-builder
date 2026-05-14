@@ -6,7 +6,9 @@ export function parseCV(filePath: string): CV {
   const raw = fs.readFileSync(filePath, "utf8");
   const parsed = yaml.load(raw) as CVFile;
   if (!parsed?.cv) {
-    throw new Error(`Invalid YAML: expected a top-level "cv" key in ${filePath}`);
+    throw new Error(
+      `Invalid YAML: expected a top-level "cv" key in ${filePath}`,
+    );
   }
   return parsed.cv;
 }
