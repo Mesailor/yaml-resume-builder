@@ -22,7 +22,7 @@ describe("parseArgs", () => {
     process.argv = ["node", "index.ts"];
     expect(parseArgs()).toEqual({
       input: "cv.yaml",
-      output: "output/resume.pdf",
+      output: null,
     });
   });
   it("returns default input if input arg is skipped", () => {
@@ -36,7 +36,7 @@ describe("parseArgs", () => {
     process.argv = ["node", "index.ts", "--input", "my.yaml"];
     expect(parseArgs()).toEqual({
       input: "my.yaml",
-      output: "output/resume.pdf",
+      output: null,
     });
   });
 });
